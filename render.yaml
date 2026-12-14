@@ -1,0 +1,22 @@
+# Blueprint для Render (бесплатный веб-сервис). База данных — внешняя (Neon), адрес задаётся в DATABASE_URL.
+services:
+  - type: web
+    name: gamelog
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/games/meta
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false          # вставьте строку подключения из Neon
+      - key: JWT_SECRET
+        generateValue: true  # Render сам создаст случайный секрет
+      - key: ADMIN_EMAIL
+        value: admin@gamelog.local
+      - key: ADMIN_PASSWORD
+        sync: false          # задайте свой пароль администратора
+      - key: SEED_DEMO
+        value: "true"
